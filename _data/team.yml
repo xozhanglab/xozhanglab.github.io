@@ -93,3 +93,21 @@
     Yue received his B.S. in Bioinformatics from Harbin Medical University in 2025 and is now
     pursuing a Master's degree in Biology with Professor Xiao-Ou Zhang at Tongji University. His
     current work focuses on transcription start sites (TSSs) and their regulatory impact.
+- name: Yuqi He
+  role: PhD Student
+  pic: /images/team/heyuqi.jpg
+  email: 2611660@tongji.edu.cn
+  bio: |
+    Yuqi graduated from Huazhong Agricultural University in 2026 with a B.S. in Bioinformatics,
+    and subsequently commenced her doctoral studies in Professor Zhang's laboratory. Her research
+    interests encompass bioinformatics and computational biology, with a commitment to pursuing
+    in-depth scientific inquiry in this domain.
+- name: Pixian Zhou
+  role: Master's Student
+  pic: /images/team/zhoupixian.jpg
+  email: 2633191@tongji.edu.cn
+  bio: |
+    I graduated from Tongji University in 2026 with a B.S. in Bioinformatics and subsequently joined
+    Professor Xiao-Ou Zhang's team. My research focuses on integrating deep learning with the regulatory
+    activity of TE-derived promoters. I hope to make a contribution to this field and am always glad
+    to exchange ideas.
