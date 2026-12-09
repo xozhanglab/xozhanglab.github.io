@@ -1,13 +1,13 @@
-- name: APApedia database
-  type: Database
+- name: LOCATE
+  type: Software
   group: current
-  img: /images/softwares/APApedia.jpg
-  website: http://xozhanglab.com/apapedia
+  img: /images/softwares/LOCATE.jpg
+  website: https://github.com/xozhanglab/LOCATE
   description: |
-    APApedia is a comprehensive database of alternative cleavage and polyadenylation (APA) events in
-    development. It catalogs APA events across a wide range of developmental contexts in human and
-    mouse. <a href="https://pubmed.ncbi.nlm.nih.gov/40126195">(Wang et al., Advanced Science,
-    2025)</a>
+    LOCATE (long read to characterize and analyze transposable element insertions) identifies and
+    assembles transposon insertions from long-read sequencing data. <a
+    href="https://www.cell.com/cell-reports-methods/fulltext/S2667-2375(26)00319-X">(Hu et al., Cell
+    Reports Methods, 2026)</a>
 
 - name: TE-TSS database
   type: Database
@@ -20,11 +20,22 @@
     with their usage across biosamples. <a href="https://pubmed.ncbi.nlm.nih.gov/37956335">(Gu et
     al., Nucleic Acids Research, 2024)</a>
 
+- name: APApedia database
+  type: Database
+  group: current
+  img: /images/softwares/APApedia.jpg
+  website: http://xozhanglab.com/apapedia
+  description: |
+    APApedia is a comprehensive database of alternative cleavage and polyadenylation (APA) events in
+    development. It catalogs APA events across a wide range of developmental contexts in human and
+    mouse. <a href="https://pubmed.ncbi.nlm.nih.gov/40126195">(Wang et al., Advanced Science,
+    2025)</a>
+
 - name: RAMPAGE analysis toolkit
   type: Software
   group: current
   img: /images/softwares/RAMPAGE.jpg
-  website: https://github.com/kepbod/rampage_te_tss
+  website: https://github.com/xozhanglab/RAMPAGE
   description: |
     The RAMPAGE analysis toolkit is a standardized pipeline for quality control, data cleaning, peak
     calling and peak annotation of RAMPAGE data. We used it to identify Pol III-transcribed Alu
