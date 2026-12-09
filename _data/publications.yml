@@ -1,5 +1,11 @@
+- title: "LOCATE enables identification and assembly of transposon insertions using long reads“
+  authors: "Hu Z*, Xu B*, Zhang X, <b>Zhang XO<\b>†, Weng Z†, Yu T†"
+  journal: "Cell Reports Methods. 2026. DOI: 10.1016/j.crmeth.2026.101618"
+  doi: "10.1016/j.crmeth.2026.101618"
+  hot: true
+  abstract: "Transposons constitute ∼45% of the human genome, driving gene evolution and contributing to disease, but their repetitive nature complicates the identification of new insertions. We present LOCATE (long read to characterize and analyze transposable element insertions), an algorithm that uses long-read sequencing to detect and assemble transposon insertions. LOCATE outperforms existing tools on simulated datasets and achieves the best performance in two previous benchmarks, as well as in a benchmark we constructed using real biological datasets. Applying LOCATE to human long-read whole-genome sequencing datasets revealed that pre-existing Alu copies create two hotspots for Alu and LINE1 insertions: the A-rich linker and the poly(A) tail. We further observed a preference for self-insertions over non-self-insertions in Alu and LINE1, suggesting a transposition mechanism in which Alu and LINE1 can target pre-existing insertions to generate new insertions. LOCATE enhances our ability to study transposons and their role in genome dynamics."
 - title: "Genome-wide survey of spliceosomal snRNA transcripts across hundreds of human biosamples reveals abundant transcription but low maturation level of snRNA variants"
-  authors: "Zhang XO†, Zhang Y, Weng Z†"
+  authors: "<b>Zhang XO<\b>†, Zhang Y, Weng Z†"
   journal: "Genome Research. 2026. DOI: 10.1101/gr.282371.126"
   doi: "10.1101/gr.282371.126"
   hot: true
