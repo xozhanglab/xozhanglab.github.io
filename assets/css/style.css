@@ -1016,10 +1016,17 @@ ul#menu li.current a {
 
 .pub-toolbar {
     display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.pub-toolbar-main,
+.pub-toolbar-facets {
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 22px;
+    gap: 12px;
 }
 
 div.searchbox {
@@ -1140,6 +1147,54 @@ button.searchbox:focus-visible,
     border-color: color-mix(in srgb, var(--brand) 42%, transparent);
     color: var(--brand-deep);
     font-weight: 700;
+}
+
+/* Highlight filter: a two-mode segmented control in the control row, kept
+   separate from the year chips so the two selections never look alike. */
+.hot-seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+}
+
+.hot-seg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hot-seg-btn:hover {
+    color: var(--brand-deep);
+}
+
+.hot-seg-btn[aria-pressed="true"] {
+    background: var(--card);
+    color: var(--brand-deep);
+    box-shadow: var(--shadow-sm);
+}
+
+.hot-seg-btn .hot-star {
+    font-size: 0.95em;
+    line-height: 1;
+}
+
+.hot-seg-btn:focus-visible {
+    outline: 2px solid var(--brand-deep);
+    outline-offset: 1px;
 }
 
 .filter-count {

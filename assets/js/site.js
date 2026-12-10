@@ -224,7 +224,7 @@
        li.style.display (which they did when handled separately). ---- */
     var filterForm = document.getElementById('filterform');
     var filterList = document.getElementById('filterlist');
-    var pubState = { year: null, term: '' };
+    var pubState = { year: null, term: '', hot: false };
     // Keep every searchable part of a publication in one place: adding a
     // field here (or renaming one in the template) must not be forgotten
     // in the highlight, reset or year-extraction code below.
@@ -316,7 +316,8 @@
                 });
 
             var yearOk = !pubState.year || li.getAttribute('data-year') === pubState.year;
-            var show = yearOk && (!term || matched);
+            var hotOk = !pubState.hot || li.classList.contains('hot');
+            var show = yearOk && hotOk && (!term || matched);
             li.style.display = show ? '' : 'none';
             if (show) hits++;
 
@@ -332,11 +333,11 @@
 
         var emptyEl = document.getElementById('pub-empty');
         if (emptyEl) {
-            var showEmpty = hits === 0 && (term || pubState.year);
+            var showEmpty = hits === 0 && (term || pubState.year || pubState.hot);
             emptyEl.hidden = !showEmpty;
             if (showEmpty) {
-                emptyEl.textContent = 'No papers match' +
-                    (term ? ' "' + term + '"' : '') +
+                emptyEl.textContent = (pubState.hot ? 'No highlighted papers' : 'No papers') +
+                    (term ? ' matching "' + term + '"' : '') +
                     (pubState.year ? ' in ' + pubState.year : '') + '. ';
                 // The old copy told the reader to clear the filters without
                 // giving them anything to click.
@@ -351,11 +352,13 @@
 
         var countEl = document.querySelector('.filter-count');
         if (countEl) {
-            if (!pubState.year && !term) {
+            if (!pubState.year && !term && !pubState.hot) {
                 countEl.textContent = '';
             } else {
-                countEl.textContent = hits + (hits === 1 ? ' paper' : ' papers')
-                    + (pubState.year ? ' in ' + pubState.year : '')
+                countEl.textContent = pubState.hot
+                    ? hits + ' highlighted ' + (hits === 1 ? 'paper' : 'papers')
+                    : hits + (hits === 1 ? ' paper' : ' papers');
+                countEl.textContent += (pubState.year ? ' in ' + pubState.year : '')
                     + (term ? ' matching "' + term + '"' : '');
             }
         }
@@ -365,11 +368,19 @@
     function resetFilters() {
         pubState.year = null;
         pubState.term = '';
+        pubState.hot = false;
         if (filterInputEl) {
             filterInputEl.value = '';
             filterInputEl.focus();
         }
         if (clearBtnEl) clearBtnEl.hidden = true;
+        var hotSegEl = document.getElementById('hot-seg');
+        if (hotSegEl) {
+            Array.prototype.forEach.call(hotSegEl.children, function (b) {
+                b.setAttribute('aria-pressed',
+                    b.getAttribute('data-hot') === '1' ? 'false' : 'true');
+            });
+        }
         Array.prototype.forEach.call(
             document.querySelectorAll('#year-chips .chip'),
             function (c) {
@@ -477,6 +488,44 @@
 
         var chipsWrap = document.getElementById('year-chips');
         if (chipsWrap) {
+            // Highlight filter: an explicit two-mode control rather than a
+            // member of the mutually exclusive year chip group. Created here,
+            // like the year chips, so it only exists when filtering does.
+            var hotSeg = document.createElement('div');
+            hotSeg.className = 'hot-seg';
+            hotSeg.id = 'hot-seg';
+            hotSeg.setAttribute('role', 'group');
+            hotSeg.setAttribute('aria-label', 'Highlight filter');
+
+            function setHotMode(hot) {
+                pubState.hot = hot;
+                Array.prototype.forEach.call(hotSeg.children, function (b) {
+                    var on = (b.getAttribute('data-hot') === '1') === hot;
+                    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+                pubRefresh();
+            }
+
+            [['All papers', false], ['\u2605 Highlighted', true]].forEach(function (spec) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'hot-seg-btn';
+                b.setAttribute('data-hot', spec[1] ? '1' : '');
+                b.setAttribute('aria-pressed', spec[1] ? 'false' : 'true');
+                if (spec[1]) {
+                    b.innerHTML = '<span class="hot-star" aria-hidden="true">&#9733;</span> Highlighted';
+                } else {
+                    b.textContent = 'All papers';
+                }
+                b.addEventListener('click', function () { setHotMode(spec[1]); });
+                hotSeg.appendChild(b);
+            });
+
+            // The control belongs to the search row; fall back to the chip row
+            // if a cached page without that row is still in play.
+            var hotSlot = document.querySelector('.pub-toolbar-main');
+            (hotSlot || chipsWrap).appendChild(hotSeg);
+
             function applyFilter(year) {
                 pubState.year = year;
                 pubRefresh();
@@ -486,11 +535,15 @@
             // state; flipping them together keeps the two from drifting, and
             // gives screen readers the selected year the colour conveys.
             function setActiveChip(chip) {
-                Array.prototype.forEach.call(chipsWrap.children, function (c) {
-                    var on = c === chip;
-                    c.classList.toggle('active', on);
-                    c.setAttribute('aria-pressed', on ? 'true' : 'false');
-                });
+                // Only year chips are mutually exclusive; the highlight toggle
+                // keeps its own state while the year selection changes.
+                Array.prototype.forEach.call(
+                    chipsWrap.querySelectorAll('.chip[data-year]'),
+                    function (c) {
+                        var on = c === chip;
+                        c.classList.toggle('active', on);
+                        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+                    });
             }
 
             var yearTotal = Object.keys(years).reduce(function (n, y) {
